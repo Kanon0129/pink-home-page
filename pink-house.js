@@ -49,8 +49,8 @@
     { name: 'Asics',  link: '/ascics',  image: 'asics',  box: [36.2, 30.2, 8.4, 8.6], cut: 'cut-asics', at: [37.6, 33.54, 5.52, 4.68], grow: 1.3 },
     { name: 'Action on Empty Homes', link: '/action-on-empty-homes', image: 'action', box: [64.4, 15.8, 31.0, 22.4], shape: 'polygon(0 0,100% 100%,0 100%)' },
     { name: 'Chinese Tourism Board',  link: '/china-tourist-board',  image: 'china',  box: [28.4, 47.4, 13.6, 18.6], cut: 'cut-china', at: [29.12, 49.87, 12.0, 15.06], grow: 1.08 },
-    { name: 'Flake',  link: '/flakes',  image: 'flake',  box: [32.8, 75.2, 10.2, 9.6], cut: 'cut-flake', at: [34.32, 78.99, 7.36, 3.8], grow: 1.25 },
-    { name: 'Andrex', link: '/loo-roll', image: 'toilet', box: [6.0, 80.0, 7.0, 11.0], cut: 'cut-toilet', at: [7.04, 82.78, 4.96, 6.84], grow: 1.4 }
+    { name: 'Flake',  link: '/flakes',  image: 'flake-2',  box: [32.8, 75.2, 10.2, 9.6], cut: 'cut-flake', at: [34.32, 78.99, 7.36, 3.8], grow: 1.25 },
+    { name: 'Andrex', link: '/loo-roll', image: 'toilet-2', box: [6.0, 80.0, 7.0, 11.0], cut: 'cut-toilet', at: [7.04, 82.78, 4.96, 6.84], grow: 1.4 }
   ];
 
   const base = `https://cdn.jsdelivr.net/gh/${github}@main/`;
