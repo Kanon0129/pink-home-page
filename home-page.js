@@ -1,20 +1,24 @@
 // Kanon Suzuki home page: banner, pink house and name, sized together to fit any screen.
-// Loaded by the Code block on kanonsuzuki.com
+// On the home page (where the Code block is) it builds the whole page.
+// On every other page of kanonsuzuki.com it adds just the banner at the top.
+(() => {
+const start = () => {
 (() => {
   const mount = document.querySelector('.kanon-home');
-  if (!mount || window.kanonHomeLoaded) return;
+  if (window.kanonHomeLoaded) return;
+  if (!mount && window.top !== window) return; // leave the Squarespace editor alone
   window.kanonHomeLoaded = true;
 
-  // BANNER LINKS. Live work and Instagram come from the Code block itself.
+  // BANNER LINKS, used on every page
   const left = [
     ['Home', '/'],
     ['Not ads', '/its-not-ads'],
     ['Passion projects', '/passion-projects'],
-    ['Live work', mount.dataset.liveWork]
+    ['Live work', mount?.dataset.liveWork]
   ];
   const right = [
     ['Email↗', 'mailto:kanonsuzukicreative@gmail.com'],
-    ['Insta↗', mount.dataset.instagram]
+    ['Insta↗', mount?.dataset.instagram]
   ];
   const cdn = 'https://images.squarespace-cdn.com/content/v1/69f2388046c477302818f3b7/';
   const star = cdn + '02cb316a-df93-4fb2-b43b-916b877229f7/star.png?format=100w';
@@ -24,10 +28,13 @@
   style.textContent = `
 .kh-page{
   --bar:28px;
+  --size:.8; /* how big the house is: 1 fills the screen */
+ 
   --house:max(120px,min(94vw,1700px,calc((100vh - var(--bar) - 92px)/.71)));
   --house:max(120px,min(94vw,1700px,calc((100svh - var(--bar) - 92px)/.71)));
   box-sizing:border-box;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#000}
-.kh-page *{box-sizing:border-box}
+.kh-page *,.kh-bar,.kh-bar *{box-sizing:border-box}
+.kh-bar{position:relative;z-index:1000;width:100%}
 /* a static page: exactly one screen, no scrolling */
 html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 .kh-bar{display:flex;flex:none;min-height:28px;background:#000;font:400 clamp(11px,.95vw,15px)/1 var(--body-font-font-family,"IBM Plex Mono"),monospace;letter-spacing:-.04em;text-transform:uppercase}
@@ -38,10 +45,10 @@ html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscr
 .kh-bar .kh-star img{display:block;width:14px;height:14px;filter:invert(1)}
 .kh-bar a:hover,.kh-bar a:focus-visible{background:#e9e95d;color:#000!important}
 .kh-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 0}
-.kh-page .kh-main .ph-house{width:var(--house);flex:none;margin:0}
+.kh-page .kh-main .ph-house{width:calc(var(--house)*var(--size));flex:none;margin:0}
 .kh-name{display:block;width:calc(var(--house)*.334);height:auto}
 @media(max-width:700px){
-  .kh-page{--bar:68px}
+  .kh-page{--bar:68px;--size:.92}
   .kh-name{width:calc(var(--house)*.41)}
   .kh-bar{flex-wrap:wrap;font-size:clamp(10px,3vw,14px)}
   .kh-bar>*{padding:0 6px;min-height:34px}
@@ -76,6 +83,8 @@ html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscr
   s.append(Object.assign(new Image(), { src: star, alt: '' }));
   bar.append(s);
 
+  if (!mount) { document.body.prepend(bar); return; }
+
   const main = document.createElement('div');
   main.className = 'kh-main';
   main.append(
@@ -93,7 +102,7 @@ html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscr
 
 // The pink house
 (() => {
-  if (window.pinkHouseLoaded) return;
+  if (window.pinkHouseLoaded || !document.querySelector('.ph-house')) return;
   window.pinkHouseLoaded = true;
   const style = document.createElement('style');
   style.textContent = `
@@ -219,4 +228,9 @@ html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscr
   }, true);
   addEventListener('keydown', () => { touch = false; }, true);
   addEventListener('pageshow', e => { if (e.persisted) reset(); });
+})();
+};
+// If this loads before the page has finished arriving, wait for it
+if (document.readyState === 'loading' && !document.querySelector('.kanon-home')) addEventListener('DOMContentLoaded', start);
+else start();
 })();
