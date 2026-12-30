@@ -23,10 +23,13 @@
   const style = document.createElement('style');
   style.textContent = `
 .kh-page{
-  --house:max(260px,min(94vw,1700px,calc((100vh - 136px)/.71)));
-  --house:max(260px,min(94vw,1700px,calc((100svh - 136px)/.71)));
-  box-sizing:border-box;width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#fff;color:#000}
+  --bar:44px;
+  --house:max(120px,min(94vw,1700px,calc((100vh - var(--bar) - 92px)/.71)));
+  --house:max(120px,min(94vw,1700px,calc((100svh - var(--bar) - 92px)/.71)));
+  box-sizing:border-box;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#000}
 .kh-page *{box-sizing:border-box}
+/* a static page: exactly one screen, no scrolling */
+html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 .kh-bar{display:flex;flex:none;min-height:40px;background:#e0e0e0;font:400 clamp(12px,1.1vw,18px)/1 var(--body-font-font-family,"IBM Plex Mono"),monospace;letter-spacing:-.04em;text-transform:uppercase}
 .kh-bar>*{display:flex;align-items:center;justify-content:center;padding:12px clamp(10px,2vw,36px);white-space:nowrap;color:#000!important;text-decoration:none!important;background:none;border:0 solid #000}
 .kh-bar .kh-l{border-right-width:2px}
@@ -35,10 +38,12 @@
 .kh-bar .kh-star{padding-inline:clamp(10px,1vw,18px)}
 .kh-bar .kh-star img{display:block;width:20px;height:20px}
 .kh-bar a:hover,.kh-bar a:focus-visible{background:#e9e95d}
-.kh-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 0}
+.kh-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 0}
 .kh-page .kh-main .ph-house{width:var(--house);flex:none;margin:0}
-.kh-name{display:block;width:calc(var(--house)*.334);min-width:150px;height:auto}
+.kh-name{display:block;width:calc(var(--house)*.334);height:auto}
 @media(max-width:700px){
+  .kh-page{--bar:84px}
+  .kh-name{width:calc(var(--house)*.41)}
   .kh-bar{flex-wrap:wrap;font-size:clamp(10px,3vw,14px)}
   .kh-bar>*{padding:12px 6px}
   .kh-bar .kh-l{flex:1 1 auto}
@@ -83,7 +88,7 @@
   // On the live site, take over the whole section so nothing can drift or overlap.
   // Inside the Squarespace editor, stay in the block so everything remains editable.
   const section = mount.closest('.page-section');
-  if (section && window.top === window) { section.before(page); section.style.display = 'none'; }
+  if (section && window.top === window) { section.before(page); section.style.display = 'none'; document.documentElement.classList.add('kh-static'); }
   else mount.append(page);
 })();
 
