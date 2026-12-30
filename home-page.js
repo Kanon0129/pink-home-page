@@ -44,8 +44,8 @@ html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscr
 .kh-bar .kh-gap{flex:1;padding:0}
 .kh-bar .kh-mark img{display:block;width:auto;height:14px;max-width:none;margin:0}
 .kh-bar a:hover,.kh-bar a:focus-visible{background:#e9e95d;color:#000!important}
-.kh-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,9vh,100px);padding:24px 0}
-.kh-page .kh-main .ph-house{width:calc(var(--house)*var(--size));flex:none;margin:0}
+.kh-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px 0 28px}
+.kh-page .kh-main .ph-house{width:calc(var(--house)*var(--size));flex:none;margin:auto 0}
 .kh-name{display:block;width:calc(var(--house)*.334);height:auto}
 @media(max-width:700px){
   .kh-page{--bar:68px;--size:.92}
