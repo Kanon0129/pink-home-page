@@ -7,7 +7,7 @@
 
   // BANNER LINKS. Live work and Instagram come from the Code block itself.
   const left = [
-    ['Home page', '/'],
+    ['Home', '/'],
     ['Not ads', '/its-not-ads'],
     ['Passion projects', '/passion-projects'],
     ['Live work', mount.dataset.liveWork]
