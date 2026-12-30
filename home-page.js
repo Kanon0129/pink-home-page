@@ -21,7 +21,7 @@ const start = () => {
     ['Insta↗', mount?.dataset.instagram]
   ];
   const cdn = 'https://images.squarespace-cdn.com/content/v1/69f2388046c477302818f3b7/';
-  const star = cdn + '02cb316a-df93-4fb2-b43b-916b877229f7/star.png?format=100w';
+  const mark = 'data:image/webp;base64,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'; // KS logo, also in images/ks.webp
   const logo = cdn + '270844d5-48b5-4080-a1b4-ae553b04d7f2/logo.png?format=750w';
 
   const style = document.createElement('style');
@@ -42,7 +42,7 @@ html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscr
 .kh-bar .kh-l{border-right-width:1px}
 .kh-bar .kh-r{border-left-width:1px}
 .kh-bar .kh-gap{flex:1;padding:0}
-.kh-bar .kh-star img{display:block;width:14px;height:14px;filter:invert(1)}
+.kh-bar .kh-mark img{display:block;width:auto;height:14px;max-width:none;margin:0}
 .kh-bar a:hover,.kh-bar a:focus-visible{background:#e9e95d;color:#000!important}
 .kh-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,9vh,100px);padding:24px 0}
 .kh-page .kh-main .ph-house{width:calc(var(--house)*var(--size));flex:none;margin:0}
@@ -57,7 +57,7 @@ html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscr
   .kh-bar .kh-gap{flex:0 0 100%;height:0;min-height:0}
   .kh-bar .kh-r{flex:1 1 auto;border-top:1px solid #fff}
   .kh-bar .kh-r.kh-first{border-left-width:0}
-  .kh-bar .kh-star{flex:0 0 44px}
+  .kh-bar .kh-mark{flex:0 0 44px}
 }
 `;
   document.head.append(style);
@@ -79,8 +79,8 @@ html.kh-static,html.kh-static body{height:100%;overflow:hidden!important;overscr
   bar.append(Object.assign(document.createElement('span'), { className: 'kh-gap' }));
   right.forEach((w, i) => word(w, i ? 'kh-r' : 'kh-r kh-first'));
   const s = document.createElement('span');
-  s.className = 'kh-r kh-star';
-  s.append(Object.assign(new Image(), { src: star, alt: '' }));
+  s.className = 'kh-r kh-mark';
+  s.append(Object.assign(new Image(), { src: mark, alt: 'KS' }));
   bar.append(s);
 
   if (!mount) { document.body.prepend(bar); return; }
