@@ -11,7 +11,7 @@ const start = () => {
 
   // BANNER LINKS, used on every page
   const left = [
-    ['Home', '/'],
+    ['Home', '/home-for-ads'],
     ['Not ads', '/its-not-ads'],
     ['Passion projects', '/passion-projects'],
     ['Live work', mount?.dataset.liveWork]
